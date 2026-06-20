@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Super Duper Summer Calendar</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="sunburst"></div>
+  <h1>☀️ Super Duper Summer</h1>
+  <p class="tagline">Work, Zumba, Events &amp; Everything Else</p>
+  <p class="date-range"><span id="range-start"></span> – <span id="range-end"></span></p>
+  <div class="wave"></div>
+</header>
+
+<div class="toolbar">
+  <div class="legend">
+    <span class="legend-item"><span class="dot work"></span> Work</span>
+    <span class="legend-item"><span class="dot zumba"></span> Zumba / Dance</span>
+    <span class="legend-item"><span class="dot events"></span> Events</span>
+    <span class="legend-item"><span class="dot other"></span> Other</span>
+  </div>
+  <div class="actions">
+    <button class="btn btn-print" id="btn-print">🖨 Print</button>
+    <button class="btn btn-reset" id="btn-reset">Clear my added items</button>
+  </div>
+</div>
+
+<main id="calendar-root"></main>
+
+<footer>Made for one super duper summer · tap any "+ add" to drop in your own plans</footer>
+
+<div class="modal-overlay" id="modal-overlay">
+  <div class="modal">
+    <h3>Add to this day</h3>
+    <p class="modal-date" id="modal-date"></p>
+    <form id="entry-form">
+      <label for="entry-cat">Category</label>
+      <select id="entry-cat">
+        <option value="work">Work</option>
+        <option value="zumba">Zumba / Dance</option>
+        <option value="events">Events</option>
+        <option value="other" selected>Other</option>
+      </select>
+
+      <label for="entry-time">Time (optional)</label>
+      <input type="text" id="entry-time" placeholder="e.g. 2:00 PM">
+
+      <label for="entry-note">Note</label>
+      <input type="text" id="entry-note" placeholder="What's happening?" required>
+
+      <div class="modal-buttons">
+        <button type="button" class="btn btn-cancel" id="btn-cancel">Cancel</button>
+        <button type="submit" class="btn btn-save">Save</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
